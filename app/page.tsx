@@ -10,6 +10,7 @@ import {
   useTransform,
 } from "motion/react";
 import { BreakIt } from "./break-it";
+import { useInterfaceSounds, useSound } from "./sound";
 import { ChatWidget } from "./chat-widget";
 import { ProjectStatus } from "./project-status";
 import {
@@ -148,7 +149,8 @@ function useRecruiterMode() {
   return [on, set] as const;
 }
 
-function RecruiterSwitch({ on, onChange, className = "", style }: { on: boolean; onChange: (v: boolean) => void; className?: string; style?: CSSProperties }) {
+/* The page's on/off switch: Recruiter mode, and Sound. */
+function RecruiterSwitch({ on, onChange, className = "", style, label = recruiter.switchLabel }: { on: boolean; onChange: (v: boolean) => void; className?: string; style?: CSSProperties; label?: string }) {
   return (
     <button
       type="button"
@@ -158,7 +160,7 @@ function RecruiterSwitch({ on, onChange, className = "", style }: { on: boolean;
       style={style}
       className={`items-center gap-2.5 whitespace-nowrap text-sm text-ink-dim transition-colors hover:text-ink ${className}`}
     >
-      {recruiter.switchLabel}
+      {label}
       <span
         aria-hidden="true"
         className={`relative h-[22px] w-[38px] shrink-0 rounded-full border transition-colors ${
@@ -177,6 +179,7 @@ function RecruiterSwitch({ on, onChange, className = "", style }: { on: boolean;
 
 function Nav({ recruiterOn, setRecruiter }: { recruiterOn: boolean; setRecruiter: (v: boolean) => void }) {
   const [scrolled, setScrolled] = useState(false);
+  const [soundOn, setSoundOn] = useSound();
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 80));
 
@@ -200,7 +203,7 @@ function Nav({ recruiterOn, setRecruiter }: { recruiterOn: boolean; setRecruiter
         >
           {profile.fullName}<sup className="ml-0.5 align-super text-[0.6em]">®</sup>
         </a>
-        <nav className="hidden items-center gap-8 justify-self-center text-sm text-ink-dim lg:flex">
+        <nav className="hidden items-center gap-8 justify-self-center whitespace-nowrap text-sm text-ink-dim lg:flex lg:max-[1439px]:gap-5">
           {(recruiterOn ? [] : nav).map((n, i) => (
             <a key={n.href} href={n.href} className="chaos-fall transition-colors hover:text-ink" style={fallVars(10 + i)}>
               {n.label}
@@ -238,12 +241,21 @@ function Nav({ recruiterOn, setRecruiter }: { recruiterOn: boolean; setRecruiter
                 onChange={setRecruiter}
                 className="flex justify-between border-t border-line px-5 py-3"
               />
+              <RecruiterSwitch
+                label="Sound"
+                on={soundOn}
+                onChange={setSoundOn}
+                className="flex justify-between border-t border-line px-5 py-3"
+              />
             </nav>
           </details>
 
+          <RecruiterSwitch label="Sound" on={soundOn} onChange={setSoundOn} className="chaos-fall mr-3 hidden min-h-11 lg:inline-flex lg:max-[1439px]:mr-1" style={fallVars(16)} />
           <RecruiterSwitch on={recruiterOn} onChange={setRecruiter} className="chaos-fall mr-3 hidden min-h-11 lg:inline-flex" style={fallVars(17)} />
 
-          <a href={navButton.href} className={`${PILL} chaos-fall shrink-0 !px-5 !py-2.5`} style={fallVars(18)}>
+          {/* 1024-1439px: no room beside both switches, and the nav's own Contact link
+              goes to the same place. Recruiter mode hides that nav, so keep it there. */}
+          <a href={navButton.href} className={`${PILL} chaos-fall shrink-0 !px-5 !py-2.5 ${recruiterOn ? "" : "lg:max-[1439px]:hidden"}`} style={fallVars(18)}>
             {navButton.label}
           </a>
         </div>
@@ -822,6 +834,7 @@ function RecruiterView({ onExit }: { onExit: () => void }) {
 
 export default function Page() {
   const [recruiterOn, setRecruiter] = useRecruiterMode();
+  useInterfaceSounds();
   return (
     <>
       <div aria-hidden="true" className="grain-layer" />
