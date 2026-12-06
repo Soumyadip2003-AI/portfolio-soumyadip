@@ -12,6 +12,11 @@ test("hands back the resume link whole, query string and all", () => {
   assert.deepEqual(hrefs(`You can view his resume here: ${RESUME}`), [RESUME]);
 });
 
+test("keeps .pdf on the hosted resume and drops the sentence's full stop", () => {
+  const pdf = "https://portfolio-soumyadip.vercel.app/Soumyadip_Sarkar_Resume.pdf";
+  assert.deepEqual(hrefs(`His resume is at ${pdf}.`), [pdf]);
+});
+
 test("leaves sentence punctuation out of the href", () => {
   assert.deepEqual(hrefs("See https://a.com/x."), ["https://a.com/x"]);
   assert.deepEqual(hrefs("(see https://a.com/x)"), ["https://a.com/x"]);
