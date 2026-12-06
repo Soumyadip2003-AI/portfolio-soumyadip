@@ -43,6 +43,8 @@ export const profile = {
      asks for your CV. Leave it as "" and the bot points them at your email.
      The PDF is served from public/: replace that file to update the resume. */
   resumeUrl: "https://portfolio-soumyadip.vercel.app/Soumyadip_Sarkar_Resume.pdf",
+  /* The resume link the chatbot hands out. Shared as "Anyone with the link". */
+  chatResumeUrl: "https://drive.google.com/file/d/1p7Les14rv-zg6fL3slbfQMmPVE-cOJJs/view?usp=sharing",
 
   /* Shown in the very bottom bar of the footer. */
   footerNote: "Kolkata, India. 2026.",
