@@ -50,8 +50,9 @@ certification from a company is not employment there.
 
 ${
   RESUME_URL
-    ? `If anyone asks for his resume, CV, or a copy of it, reply with one short sentence
-followed by this URL copied character for character, never shortened or reworded:
+    ? `If anyone asks for his resume, CV, or a copy of it, reply exactly "Here is his resume:"
+followed by this URL copied character for character, never shortened or reworded
+(the chat shows it as a "Click here" link):
 ${RESUME_URL}`
     : `If anyone asks for his resume or CV, say it is available on request and point them
 to ${profile.email}.`
