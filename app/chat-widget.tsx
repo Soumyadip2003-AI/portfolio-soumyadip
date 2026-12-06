@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { askAssistant, type Msg } from "./assistant";
-import { chat, factSources } from "./content";
+import { chat, factSources, profile } from "./content";
 import { parseLinks } from "./links";
 
 /* Where each cited fact lives on the page, so a source chip can take you there. */
@@ -12,7 +12,10 @@ const SOURCE_HREF = new Map(factSources().map((f) => [f.label, f.href]));
 
 /* The answer can carry a resume, demo, or repo URL. Rendered as plain text nobody
    can click it, so turn the links into real anchors. The splitting itself lives in
-   links.ts, where it is tested. */
+   links.ts, where it is tested. The resume link reads "Click here" rather than
+   a long Google Drive URL. */
+const RESUME_LINKS = new Set([profile.chatResumeUrl, profile.resumeUrl].filter(Boolean));
+
 function withLinks(text: string) {
   return parseLinks(text).map((piece, i) =>
     piece.kind === "text" ? (
@@ -25,7 +28,7 @@ function withLinks(text: string) {
           rel="noreferrer"
           className="break-all underline underline-offset-2 transition-colors hover:text-ink"
         >
-          {piece.href}
+          {RESUME_LINKS.has(piece.href) ? "Click here" : piece.href}
         </a>
         {piece.tail}
       </span>
