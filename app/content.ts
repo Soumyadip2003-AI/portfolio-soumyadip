@@ -635,7 +635,7 @@ export function factSources(): FactSource[] {
     {
       label: "Contact",
       href: "#contact",
-      text: `${profile.fullName} is a ${profile.role.toLowerCase()} based in ${profile.location}. Phone: ${profile.phone}. Email: ${profile.email}. GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}.${profile.website ? ` Portfolio: ${profile.website}.` : ""} He is open to software engineering roles and internships.`,
+      text: `${profile.fullName} is a ${profile.role.toLowerCase()} based in ${profile.location}. Phone: ${profile.phone}. Email: ${profile.email}. GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}.${profile.website ? ` Portfolio: ${profile.website}.` : ""}${profile.chatResumeUrl || profile.resumeUrl ? ` Resume: ${profile.chatResumeUrl || profile.resumeUrl}.` : ""} He is open to software engineering roles and internships.`,
     },
     { label: "Summary", href: "#about", text: summary },
     ...experience.map((j) => ({
