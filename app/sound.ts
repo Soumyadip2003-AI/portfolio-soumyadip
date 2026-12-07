@@ -1,8 +1,9 @@
 "use client";
 
-/* Interface sounds, synthesised with Web Audio: no files to download. Off by
-   default; the visitor turns them on from the top bar and the choice is kept
-   in this browser only. */
+/* Interface sounds, synthesised with Web Audio: no files to download. On by
+   default; the visitor can turn them off from the top bar and the choice is
+   kept in this browser only. Browsers allow audio only after the first click or
+   tap, so nothing plays before that. */
 
 import { useEffect, useState } from "react";
 
@@ -16,9 +17,9 @@ const listeners = new Set<(on: boolean) => void>();
 
 function read(): boolean {
   try {
-    return localStorage.getItem(KEY) === "on";
+    return localStorage.getItem(KEY) !== "off";
   } catch {
-    return false;
+    return true;
   }
 }
 
