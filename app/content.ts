@@ -57,11 +57,11 @@ export const profile = {
 export const seo = {
   title: "Soumyadip Sarkar - Software Engineer",
   description:
-    "Soumyadip Sarkar is a software engineer in Kolkata building full-stack software and AI systems, from an autonomous GPT-5.1 coding agent to a calibrated clinical risk model.",
+    "Soumyadip Sarkar is a software engineer in Kolkata building full-stack software and AI systems, from a multi-agent coding platform with MCP to a calibrated clinical risk model.",
   /* Used when the link is pasted into Slack, WhatsApp, LinkedIn, etc. */
   shareTitle: "Soumyadip Sarkar - Software Engineer",
   shareDescription:
-    "Full-stack and AI systems, built to hold up in production. Recent work: Nova, an autonomous GPT-5.1 coding agent, and NeuroPredict, a calibrated clinical risk model.",
+    "Full-stack and AI systems, built to hold up in production. Recent work: Nova, a multi-agent AI coding platform, RepoScribe, and NeuroPredict.",
   /* Where this site is deployed. On Vercel the real domain is detected
      automatically; this is the fallback for other hosts. */
   siteUrl: "https://portfolio-soumyadip.vercel.app",
@@ -155,8 +155,8 @@ export const projects: Project[] = [
     name: "RepoScribe",
     tag: "AI code review for GitHub projects",
     period: "Since Oct 2026",
-    body: "Paste any public GitHub repo on the home page and get a score, the top findings and one checked answer, with no account needed. Every file and line the AI cites is checked against the real repo before it becomes a link. 144 browser tests and 343 unit tests run before every release.",
-    facets: ["Try it without signing up", "Checked file references", "Next.js, tRPC, PostgreSQL", "144 browser tests"],
+    body: "Paste any public GitHub repo on the home page and get a score, the top findings and one checked answer, with no account needed. 100% of file and line references are validated against the real repo before they become links, fixes open isolated ai-fix/* PRs with per-request single-repo tokens after running ESLint, TypeScript, Semgrep and Ruff in no-internet Vercel Sandboxes, and 343 unit + 160 cross-browser Playwright tests gate releases across 521 commits.",
+    facets: ["100% checked refs", "343 unit + 160 E2E", "Zero direct pushes", "Next.js, tRPC, pgvector"],
     demo: "https://reposcribe.dev",
     /* Private repository: leave "" and the card shows no GitHub button. */
     repo: "",
@@ -168,8 +168,8 @@ export const projects: Project[] = [
     name: "Nova",
     tag: "AI-powered code generation platform",
     period: "Since Jan 2026",
-    body: "Describe an app in plain words and an autonomous GPT-5.1 agent writes it, runs it in a sandbox and checks it before you see it: a type check, a page load, its API routes and a headless-Chromium console check, with up to 2 automatic repairs. It builds full-stack apps with their own SQLite database, and self-healing recovery took code-generation failures from about 15% to under 1%, verified in production logs.",
-    facets: ["Under 1% failures", "Checks its own work", "Full-stack apps", "Next.js, tRPC, Inngest"],
+    body: "Describe an app in plain words and a 3-stage multi-agent pipeline (Architect, Backend, Frontend) across OpenAI, Claude and Gemini writes it in an E2B sandbox and runs a 4-stage self-check — type check, routes, API routes and active Playwright click-through QA — with up to 2 automatic repairs (auto-repairing a live hydration error in 71 s). Ships full-stack apps with SSRF-hardened remote MCP tools, 1-click Neon/Supabase databases, AES-256-GCM encrypted secrets and two-way GitHub/Vercel sync across 77 merged PRs, cutting failures from ~15% to under 1% at p95 latency under 180 ms.",
+    facets: ["<1% failure rate", "p95 < 180 ms", "Multi-agent + MCP", "77 merged PRs"],
     demo: "https://nova-five-black.vercel.app",
     repo: "https://github.com/Soumyadip2003-AI/Nova",
     image: "/nova.jpg",
@@ -180,8 +180,8 @@ export const projects: Project[] = [
     name: "NeuroPredict",
     tag: "Calibrated clinical risk model, team of 5",
     period: "2023 to 2025",
-    body: "A React and Flask stroke risk screener over one calibrated logistic regression. The model it replaced scored 95% accuracy by answering 'no stroke' for everyone, catching none of them. Balanced class weights and a threshold fitted out-of-fold took it to a held-out ROC-AUC of 0.84 and 84% of strokes caught.",
-    facets: ["84% of strokes caught", "ROC-AUC 0.84", "Calibrated to 0.84 pts", "Team of 5"],
+    body: "A React 19 and Flask stroke risk screener over a sigmoid-calibrated logistic regression trained on 5,110 records. The model it replaced scored 95% majority-class accuracy while catching 0% of strokes. Balanced class weights and an out-of-fold Youden's J threshold (0.0402) took it to 0.84 ± 0.02 held-out ROC-AUC across 20 splits and 84% stroke recall, with 21 shared training/serving features gated by ≥20% clinical-lift checks and 4 frontend/a11y test suites across 158 commits.",
+    facets: ["84% stroke recall", "0.84 ± 0.02 ROC-AUC", "21 shared features", "158 commits"],
     demo: "https://final-2026-vert.vercel.app",
     repo: "https://github.com/Soumyadip2003-AI/stroke-prediction-system-ai-ml",
     image: "/stroke.jpg",
@@ -229,31 +229,31 @@ export const openSourceHeading = {
 export const openSource: Contribution[] = [
   {
     repo: "DietrichGebert/ponytail",
-    stars: "195k",
+    stars: "205k+",
     status: "Merged",
     title: "fix(uninstall): remove the mode flag from every host state dir",
-    summary: "Uninstalling only cleared the flag file for Claude Code, so every other host kept the mode switched on. It now removes the flag from each host's own state folder.",
+    summary: "Uninstalling only cleared the flag file for Claude Code, so every other host kept the mode switched on. It now removes the flag from each host's own state folder (Codex, Copilot and Qoder), verified by unit test.",
     url: "https://github.com/DietrichGebert/ponytail/pull/788",
   },
   {
     repo: "JuliusBrussee/caveman",
-    stars: "122k",
+    stars: "125k+",
     status: "Merged",
     title: "fix(engine): preserve syslog emergencies",
-    summary: "The log compressor could drop CRIT, ALERT and EMERG lines while shrinking logs, the lines that matter most. They are now always kept, with regression tests on noisy logs.",
+    summary: "The log compressor could drop 3 RFC 5424 syslog emergency levels (CRIT, ALERT and EMERG) while shrinking logs. They are now always preserved, verified with 2 Go regression tests on noisy logs.",
     url: "https://github.com/JuliusBrussee/caveman/pull/1156",
   },
   {
     repo: "ai-job-search-dev/ai-job-search",
-    stars: "73k",
+    stars: "74k+",
     status: "Merged",
     title: "fix(salary): treat null metadata/categories as absent instead of crashing",
-    summary: "A salary data file that passed validation still crashed the next lookup when a field was null. Null now counts as absent, with tests for both paths.",
+    summary: "A salary data file that passed validation still crashed the next lookup when a field was null. Null now counts as absent across validator and renderer, verified with 4 regression tests.",
     url: "https://github.com/ai-job-search-dev/ai-job-search/pull/413",
   },
   {
     repo: "Graphify-Labs/graphify",
-    stars: "151k",
+    stars: "157k+",
     status: "In review",
     title: "fix(apex): match qualified and generic method return types",
     summary: "The Apex extractor skipped methods whose return type was qualified or generic, such as Map<String, List<Id>>, so they never reached the knowledge graph.",
@@ -261,10 +261,10 @@ export const openSource: Contribution[] = [
   },
   {
     repo: "Graphify-Labs/graphify",
-    stars: "151k",
+    stars: "157k+",
     status: "In review",
     title: "fix(apex): resolve a qualified heritage clause to its tail type",
-    summary: "A class that extends or implements a namespaced type, such as Outer.Inner, now links to the right parent type in the graph.",
+    summary: "A class that extends or implements a namespaced type, such as Outer.Inner, now links to the right parent type in the graph (+137 test lines across both Apex PRs).",
     url: "https://github.com/Graphify-Labs/graphify/pull/3278",
   },
 ];
@@ -283,10 +283,10 @@ export const metricsSection = {
 
 /* `value` is the big number, `label` is the small line under it. */
 export const metrics = [
-  { value: "<1%", label: "Agent failure rate on Nova" },
-  { value: "<180ms", label: "p95 latency, core flows" },
-  { value: "84%", label: "Strokes caught, up from none" },
-  { value: "<24h", label: "Production issue turnaround" },
+  { value: "<1%", label: "Agent failure rate on Nova, down from ~15%" },
+  { value: "<180ms", label: "p95 latency across Nova core flows" },
+  { value: "84%", label: "Stroke recall on NeuroPredict (0.84 ROC-AUC)" },
+  { value: "503", label: "Unit & browser tests gating RepoScribe" },
 ];
 
 /* --------------------------------------------------------------------------
@@ -299,17 +299,17 @@ export const skillsHeading = { eyebrow: "Skills", headline: "The toolbox." };
 export const skills = [
   { label: "Languages", items: "Python, Java, JavaScript, TypeScript, C++, C, SQL" },
   { label: "Front-end", items: "React, Next.js, HTML5, CSS3, Tailwind CSS" },
-  { label: "Back-end and APIs", items: "Node.js, REST, tRPC, FastAPI, Django" },
-  { label: "Databases", items: "PostgreSQL, MongoDB, Redis, Prisma ORM" },
-  { label: "Cloud and DevOps", items: "Docker, AWS, Azure, Git, GitHub Actions, Vercel, Linux" },
+  { label: "Back-end and APIs", items: "Node.js, REST APIs, tRPC, Inngest, Flask, FastAPI, Django, OAuth/Clerk, Webhooks" },
+  { label: "Databases", items: "PostgreSQL (SQL, pgvector, Neon, Supabase), MongoDB, Redis, SQLite, Prisma ORM" },
+  { label: "Cloud and DevOps", items: "Docker, E2B Sandboxes, Vercel, AWS, Azure, Git, GitHub Actions (CI/CD), Linux" },
   {
     label: "AI and ML",
-    items: "LLMs and AI agents, GPT-5.1, scikit-learn, XGBoost, LightGBM, TensorFlow, Optuna, BERT",
+    items: "Multi-Agent Systems, MCP, LLMs (OpenAI, Claude, Gemini), RAG, LangChain, scikit-learn, XGBoost",
   },
   {
     label: "Fundamentals",
     items:
-      "Data structures and algorithms, system design, OOP, DBMS, operating systems, networks, test automation",
+      "Data structures and algorithms, system design, OOP, DBMS, operating systems, networks, Playwright E2E, security (SSRF, AES-256-GCM)",
   },
 ];
 
@@ -321,7 +321,7 @@ export const about = {
   eyebrow: "About",
   headline: "I ship things, then I make them reliable.",
   intro:
-    "I am Soumyadip, a software engineer from Kolkata, currently doing my MCA at IEM. I build full-stack systems and AI agents: most recently Nova, an autonomous GPT-5.1 coding agent where I brought the failure rate from about 15% to under 1%, and NeuroPredict, a clinical risk model I took from catching no strokes at all to catching 84% of them. I am looking for SDE roles where I can own features end to end.",
+    "I am Soumyadip, a software engineer from Kolkata, currently doing my MCA at IEM. I build full-stack systems and AI agents: most recently Nova, a multi-agent coding platform with remote MCP tools where I cut build failures from ~15% to under 1%, RepoScribe with 100% source-verified citations across 521 commits, and NeuroPredict, a calibrated clinical risk model catching 84% of strokes (0.84 ROC-AUC). I am looking for SDE roles where I can own features end to end.",
 
   /* The four boxes a recruiter reads first. */
   quickFacts: [
@@ -367,8 +367,9 @@ export const certifications = [
 
 /* Told to the chatbot only. Not shown on the page. */
 export const achievements = [
-  "Reduced AI-agent code-generation failure rate from about 15 percent to under 1 percent in a production system (Nova), architected end to end.",
-  "Rebuilt a stroke risk model that was scoring 95 percent accuracy while catching none of the strokes, reaching a held-out ROC-AUC of 0.84 and 84 percent recall, while coordinating a 5-member engineering team.",
+  "Built and shipped two live AI developer platforms (Nova, RepoScribe), cutting Nova's build failure rate from ~15% to under 1% at p95 latency under 180 ms across 77 merged PRs.",
+  "Merged 3 bug-fix pull requests with regression tests into open-source developer tools totaling 400k+ GitHub stars.",
+  "Replaced a silent 0% recall failure on imbalanced clinical data with 0.84 ± 0.02 held-out ROC-AUC and 84% stroke recall across 20 splits (5,110 records).",
   "Maintained a 9.02 out of 10 CGPA in his BCA while shipping full-stack and AI/ML projects, and earned 3 AI/ML certifications from Google and Oracle.",
 ];
 
@@ -447,7 +448,7 @@ export const personal = {
 
 /* Told to the chatbot only. Your professional summary. */
 export const summary =
-  "Software engineer with hands-on experience designing, developing, testing and debugging full-stack software and REST APIs in Agile and Scrum teams using Python, JavaScript, TypeScript, Java and SQL. He builds React front-ends and Node.js back-end services and owns features end to end through Git-based code reviews, Docker containerization and CI/CD automation on cloud platforms. He actively explores emerging AI/ML and generative AI technologies, backed by strong data structures, algorithms and system design fundamentals.";
+  "Software engineer experienced across the full SDLC: designing component architectures, building full-stack TypeScript/Python web systems, multi-agent AI workflows, MCP/RAG pipelines and sandboxed code execution in Agile/Scrum teams. He integrates services via REST/tRPC APIs and raises quality through automated Playwright QA, code reviews and security hardening (SSRF, AES-256-GCM).";
 
 /* --------------------------------------------------------------------------
    10. THE CLOSING CONTACT SECTION
@@ -526,53 +527,53 @@ export const recruiter = {
     {
       name: "RepoScribe",
       label: "Best project",
-      pitch: "An AI code reviewer for GitHub repos, live at reposcribe.dev. Paste any public repo and get a score, the top findings and answers you can trust, with no account needed.",
+      pitch: "An AI code reviewer for GitHub repos, live at reposcribe.dev. Paste any public repo and get a score, the top findings and 100% source-checked answers, with no account needed.",
       stats: [
-        { value: "144", label: "browser tests before every release" },
-        { value: "343", label: "unit tests" },
-        { value: "10x", label: "fewer server calls, kept on the free tier" },
+        { value: "160", label: "browser tests across Chromium & WebKit" },
+        { value: "343", label: "unit tests before every release" },
+        { value: "521", label: "commits behind automated QA & DB checks" },
       ],
       points: [
-        "Every file and line the AI cites is checked against the real repo before it is shown, so it cannot invent references.",
-        "Opens fix pull requests through a GitHub App with short-lived, per-repo tokens, and never stores a token.",
+        "100% of file and line references are validated against the real repo before display; failed refs are struck out.",
+        "Opens isolated ai-fix/* pull requests through a least-privilege GitHub App (per-request, single-repo tokens) after running ESLint, TypeScript, Semgrep and Ruff in no-internet Vercel Sandboxes.",
       ],
-      stack: "Next.js 15, TypeScript, tRPC, PostgreSQL (Prisma, Neon), Clerk, GitHub App, Vercel",
+      stack: "Next.js 15, TypeScript, tRPC, PostgreSQL (pgvector, Neon), LangChain, GitHub App, Vercel Sandbox",
       demo: "https://reposcribe.dev",
       cta: "Try it, no sign-up",
     },
     {
       name: "Nova",
       label: "AI code generation platform, since Jan 2026",
-      pitch: "An autonomous GPT-5.1 coding agent that turns a sentence into a working app, checks it the way a developer would and fixes its own mistakes before you see it.",
+      pitch: "A 3-stage multi-agent coding platform (Architect, Backend, Frontend) across OpenAI, Claude and Gemini that builds, verifies with Playwright and repairs full-stack apps before you see them.",
       stats: [
-        { value: "<1%", label: "code-generation failure rate, from production logs" },
-        { value: "15%", label: "failure rate before the recovery work" },
-        { value: "4", label: "checks before an app is shown" },
+        { value: "<1%", label: "code-generation failure rate (down from ~15%)" },
+        { value: "<180ms", label: "p95 latency across core flows" },
+        { value: "77", label: "merged PRs shipped to production" },
       ],
       points: [
-        "Every build passes a type check, a page load, its API routes and a headless-Chromium console check; failures go back to the agent for up to 2 repairs.",
-        "Builds full-stack apps with REST APIs and a SQLite database inside a sandboxed container.",
-        "Runs as Inngest multi-step async workflows, type-safe end to end with tRPC.",
+        "Every build passes a 4-stage self-check (type check, routes, APIs, active Playwright click-through QA) with up to 2 self-healing passes (71 s live hydration auto-repair).",
+        "Supports SSRF-hardened remote MCP tools & skills, 1-click Neon/Supabase databases, AES-256-GCM encrypted secrets and two-way GitHub/Vercel sync.",
+        "Runs on Inngest multi-step async workflows inside E2B sandboxes, type-safe end to end with tRPC v11.",
       ],
-      stack: "GPT-5.1, Next.js, tRPC, Inngest, PostgreSQL, E2B sandboxes",
+      stack: "Next.js, TypeScript, tRPC, PostgreSQL (Neon), Inngest, E2B, MCP, Playwright",
       demo: "https://nova-five-black.vercel.app",
       cta: "Live demo",
     },
     {
       name: "NeuroPredict",
       label: "Clinical risk model, team of 5, 2023 to 2025",
-      pitch: "A stroke risk screener that actually catches strokes. The model it replaced looked 95% accurate by answering no stroke for everyone.",
+      pitch: "A calibrated stroke risk screener that replaced a silent 0% recall failure (hidden by 95% majority-class accuracy) on 5,110 clinical records.",
       stats: [
-        { value: "84%", label: "of strokes caught, up from none" },
-        { value: "0.84", label: "ROC-AUC on a held-out set" },
-        { value: "5", label: "people on the team" },
+        { value: "84%", label: "stroke recall, up from 0%" },
+        { value: "0.84", label: "held-out ROC-AUC (±0.02 across 20 splits)" },
+        { value: "158", label: "commits with clinical-lift & a11y gates" },
       ],
       points: [
-        "Rebuilt as one calibrated logistic regression with balanced class weights.",
-        "The decision threshold is fitted out-of-fold, so the held-out score is honest.",
-        "React front end over a Flask API.",
+        "Sigmoid-calibrated logistic regression with balanced class weights and out-of-fold Youden's J threshold (0.0402).",
+        "Shared 21-feature preprocessing pipeline across Flask and React 19 prevents training-serving skew.",
+        "Gated by automated ≥20% clinical-lift sanity assertions and 4 frontend/a11y test suites.",
       ],
-      stack: "Python, logistic regression, Flask, React",
+      stack: "Python, Scikit-learn, Flask, React 19, TypeScript, Tailwind CSS",
       demo: "https://final-2026-vert.vercel.app",
       cta: "Live demo",
     },
