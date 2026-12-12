@@ -57,11 +57,11 @@ export const profile = {
 export const seo = {
   title: "Soumyadip Sarkar - Software Engineer",
   description:
-    "Soumyadip Sarkar is a software engineer in Kolkata building full-stack software and AI systems, from a multi-agent coding platform with MCP to a calibrated clinical risk model.",
+    "Soumyadip Sarkar is a software engineer in Kolkata building full-stack software and AI systems, from a multi-agent coding platform with MCP to a calibrated deepfake detector.",
   /* Used when the link is pasted into Slack, WhatsApp, LinkedIn, etc. */
   shareTitle: "Soumyadip Sarkar - Software Engineer",
   shareDescription:
-    "Full-stack and AI systems, built to hold up in production. Recent work: Nova, a multi-agent AI coding platform, RepoScribe, and NeuroPredict.",
+    "Full-stack and AI systems, built to hold up in production. Recent work: Nova, RepoScribe, and Verus deepfake detection.",
   /* Where this site is deployed. On Vercel the real domain is detected
      automatically; this is the fallback for other hosts. */
   siteUrl: "https://portfolio-soumyadip.vercel.app",
@@ -177,6 +177,18 @@ export const projects: Project[] = [
     fallbackTint: "sky",
   },
   {
+    name: "Verus",
+    tag: "Calibrated deepfake detection system",
+    period: "Sep 2026",
+    body: "Dual-detector deepfake screening for photos (CLIP ViT-B/16) and videos (GenD CLIP-L/14 + YuNet face detection across 8 sampled frames) with abstaining calibration thresholds (LIKELY REAL, LIKELY FAKE, INCONCLUSIVE). Validated on source-disjoint held-out splits at 97.2% conclusive accuracy on 500 HiDF videos (≤4.1% 95% error bound) and 95.0% accuracy / 0.9325 AUROC on 200 images, serving the 1.22 GB video checkpoint inside a 2 GB Vercel container via FastAPI lazy model swapping, SHA-256 checkpoint pinning and fail-closed threshold binding.",
+    facets: ["97.2% video accuracy", "0.9325 image AUROC", "1.22 GB in 2 GB RAM", "PyTorch, FastAPI, CLIP"],
+    demo: "https://deepfake-flax.vercel.app",
+    repo: "https://github.com/Soumyadip2003-AI/verus-deepfake-detector",
+    image: null,
+    imageFocus: "center",
+    fallbackTint: "aurora",
+  },
+  {
     name: "NeuroPredict",
     tag: "Calibrated clinical risk model, team of 5",
     period: "2023 to 2025",
@@ -285,7 +297,7 @@ export const metricsSection = {
 export const metrics = [
   { value: "<1%", label: "Agent failure rate on Nova, down from ~15%" },
   { value: "<180ms", label: "p95 latency across Nova core flows" },
-  { value: "84%", label: "Stroke recall on NeuroPredict (0.84 ROC-AUC)" },
+  { value: "97.2%", label: "Conclusive accuracy on 500 held-out deepfake videos" },
   { value: "503", label: "Unit & browser tests gating RepoScribe" },
 ];
 
@@ -304,7 +316,7 @@ export const skills = [
   { label: "Cloud and DevOps", items: "Docker, E2B Sandboxes, Vercel, AWS, Azure, Git, GitHub Actions (CI/CD), Linux" },
   {
     label: "AI and ML",
-    items: "Multi-Agent Systems, MCP, LLMs (OpenAI, Claude, Gemini), RAG, LangChain, scikit-learn, XGBoost",
+    items: "Multi-Agent Systems, MCP, LLMs (OpenAI, Claude, Gemini), RAG, PyTorch, CLIP, scikit-learn",
   },
   {
     label: "Fundamentals",
@@ -321,7 +333,7 @@ export const about = {
   eyebrow: "About",
   headline: "I ship things, then I make them reliable.",
   intro:
-    "I am Soumyadip, a software engineer from Kolkata, currently doing my MCA at IEM. I build full-stack systems and AI agents: most recently Nova, a multi-agent coding platform with remote MCP tools where I cut build failures from ~15% to under 1%, RepoScribe with 100% source-verified citations across 521 commits, and NeuroPredict, a calibrated clinical risk model catching 84% of strokes (0.84 ROC-AUC). I am looking for SDE roles where I can own features end to end.",
+    "I am Soumyadip, a software engineer from Kolkata, currently doing my MCA at IEM. I build full-stack systems and AI platforms: Nova, a multi-agent coding platform with remote MCP tools (<1% failure rate), RepoScribe with 100% source-verified citations across 521 commits, and Verus, a calibrated deepfake detector serving a 1.22 GB CLIP/GenD pipeline inside a 2 GB container at 97.2% conclusive video accuracy. I am looking for SDE roles where I can own features end to end.",
 
   /* The four boxes a recruiter reads first. */
   quickFacts: [
@@ -369,7 +381,7 @@ export const certifications = [
 export const achievements = [
   "Built and shipped two live AI developer platforms (Nova, RepoScribe), cutting Nova's build failure rate from ~15% to under 1% at p95 latency under 180 ms across 77 merged PRs.",
   "Merged 3 bug-fix pull requests with regression tests into open-source developer tools totaling 400k+ GitHub stars.",
-  "Replaced a silent 0% recall failure on imbalanced clinical data with 0.84 ± 0.02 held-out ROC-AUC and 84% stroke recall across 20 splits (5,110 records).",
+  "Achieved 97.2% conclusive accuracy on 500 held-out HiDF deepfake videos (0.9325 image AUROC) while serving a 1.22 GB GenD model inside a 2 GB Vercel container.",
   "Maintained a 9.02 out of 10 CGPA in his BCA while shipping full-stack and AI/ML projects, and earned 3 AI/ML certifications from Google and Oracle.",
 ];
 
@@ -418,7 +430,7 @@ export const hiring = {
 
   /* Your pitch, in your own words. */
   strengths:
-    "He ships measurable results: he cut an AI agent's failure rate from about 15 percent to under 1 percent, and rebuilt a clinical risk model that caught no strokes into one that catches 84 percent of them. He owns features end to end and backs his work with tests and CI.",
+    "He ships measurable AI systems end to end: cutting Nova's agent failure rate from ~15% to under 1%, verifying 100% of RepoScribe citations behind 503 automated tests, and calibrating Verus to 97.2% conclusive deepfake accuracy inside a 2 GB serverless container.",
 
   careerGoal:
     "To grow as a software engineer building production AI systems and reliable full-stack products.",
@@ -515,7 +527,7 @@ export const recruiter = {
   numbers: [
     { value: "100%", label: "File references in RepoScribe answers checked against the real repo" },
     { value: "<1%", label: "Agent failure rate on Nova, down from about 15%" },
-    { value: "84%", label: "Strokes caught by NeuroPredict, up from none" },
+    { value: "97.2%", label: "Conclusive accuracy on 500 held-out deepfake videos (Verus)" },
     {
       value: String(openSource.filter((c) => c.status === "Merged").length),
       label: "Open-source fixes merged into widely used developer tools",
@@ -557,6 +569,24 @@ export const recruiter = {
       ],
       stack: "Next.js, TypeScript, tRPC, PostgreSQL (Neon), Inngest, E2B, MCP, Playwright",
       demo: "https://nova-five-black.vercel.app",
+      cta: "Live demo",
+    },
+    {
+      name: "Verus",
+      label: "Calibrated deepfake detection system, Sep 2026",
+      pitch: "Dual-model photo (CLIP ViT-B/16) and video (GenD CLIP-L/14) deepfake detector with abstaining calibration thresholds, live inside a 2 GB Vercel container.",
+      stats: [
+        { value: "97.2%", label: "conclusive accuracy on 500 held-out HiDF videos" },
+        { value: "0.9325", label: "AUROC on 200 held-out in-the-wild images" },
+        { value: "2 GB", label: "RAM budget serving a 1.22 GB video checkpoint" },
+      ],
+      points: [
+        "Separately calibrated abstaining thresholds keep 95% one-sided video error bounds ≤4.1% (4.13% missed fakes, 3.59% false alarms).",
+        "FastAPI lazy model swapping + eviction serves both neural detectors cleanly inside Vercel Hobby's 2 GB runtime.",
+        "SHA-256 checkpoint verification, fail-closed threshold binding (VERITY_PRODUCTION=1), immediate upload deletion and 4 pytest suites.",
+      ],
+      stack: "Python, PyTorch, FastAPI, CLIP (ViT-B/16, GenD-L/14), OpenCV, Docker, Vercel",
+      demo: "https://deepfake-flax.vercel.app",
       cta: "Live demo",
     },
     {
