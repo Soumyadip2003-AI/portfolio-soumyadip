@@ -200,18 +200,6 @@ export const projects: Project[] = [
     imageFocus: "center",
     fallbackTint: "aurora",
   },
-  {
-    name: "SortLab",
-    tag: "Sorting algorithm visualizer",
-    period: "Since 2024",
-    body: "A real-time visualizer for 9 sorting algorithms (Bubble, Selection, Insertion, Merge, Quick, Heap, Shell, Counting, Radix) that streams every comparison and swap as a discrete step using JavaScript generator functions, so the animation stays non-blocking while the user controls array size and speed.",
-    facets: ["9 algorithms", "Generator-driven", "Non-blocking", "Live stats panel"],
-    demo: "https://sort-visualizer-1-gwic.onrender.com",
-    repo: "https://github.com/Soumyadip2003-AI/Sort-Visualizer",
-    image: "/sortlab.jpg",
-    imageFocus: "left",
-    fallbackTint: "night",
-  },
 ];
 
 /* --------------------------------------------------------------------------
@@ -605,23 +593,6 @@ export const recruiter = {
       ],
       stack: "Python, Scikit-learn, Flask, React 19, TypeScript, Tailwind CSS",
       demo: "https://final-2026-vert.vercel.app",
-      cta: "Live demo",
-    },
-    {
-      name: "SortLab",
-      label: "Sorting algorithm visualizer, since 2024",
-      pitch: "Watch 9 sorting algorithms work step by step, every comparison and swap, at the speed and size you choose.",
-      stats: [
-        { value: "9", label: "algorithms, Bubble to Radix" },
-        { value: "1", label: "step drawn per comparison or swap" },
-      ],
-      points: [
-        "JavaScript generator functions yield each comparison and swap as a discrete step.",
-        "The animation never blocks the page while you change the array size and speed.",
-        "A live stats panel counts the work as it happens.",
-      ],
-      stack: "JavaScript, generator functions",
-      demo: "https://sort-visualizer-1-gwic.onrender.com",
       cta: "Live demo",
     },
   ],
