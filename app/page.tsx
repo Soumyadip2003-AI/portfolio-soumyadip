@@ -147,6 +147,7 @@ function RecruiterSwitch({ on, onChange, className = "", style, label = recruite
       type="button"
       role="switch"
       aria-checked={on}
+      data-sound-switch={label === "Sound" ? "true" : undefined}
       onClick={() => onChange(!on)}
       style={style}
       className={`items-center gap-2.5 whitespace-nowrap text-sm text-ink-dim transition-colors hover:text-ink ${className}`}
