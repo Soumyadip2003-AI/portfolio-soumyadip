@@ -312,19 +312,19 @@ export const metrics = [
 export const skillsHeading = { eyebrow: "Skills", headline: "The toolbox." };
 
 export const skills = [
-  { label: "Languages", items: "Python, Java, JavaScript, TypeScript, C++, C, SQL" },
-  { label: "Front-end", items: "React, Next.js, HTML5, CSS3, Tailwind CSS" },
-  { label: "Back-end and APIs", items: "Node.js, REST APIs, tRPC, Inngest, Flask, FastAPI, Django, OAuth/Clerk, Webhooks" },
-  { label: "Databases", items: "PostgreSQL (SQL, pgvector, Neon, Supabase), MongoDB, Redis, SQLite, Prisma ORM" },
-  { label: "Cloud and DevOps", items: "Docker, E2B Sandboxes, Vercel, AWS, Azure, Git, GitHub Actions (CI/CD), Linux" },
+  { label: "Languages", items: "TypeScript, Python, JavaScript, SQL, Java" },
+  { label: "Web and APIs", items: "Next.js, React, Node.js, tRPC, FastAPI, Flask, REST APIs, Inngest, Tailwind CSS, OAuth/Clerk" },
   {
     label: "AI and ML",
-    items: "Multi-Agent Systems, MCP, LLMs (OpenAI, Claude, Gemini), RAG, PyTorch, CLIP, scikit-learn",
+    items: "Multi-Agent Systems, MCP, RAG, LLMs (OpenAI, Claude, Gemini), PyTorch, CLIP/SigLIP, scikit-learn",
   },
   {
-    label: "Fundamentals",
-    items:
-      "Data structures and algorithms, system design, OOP, DBMS, operating systems, networks, Playwright E2E, security (SSRF, AES-256-GCM)",
+    label: "Data and Infra",
+    items: "PostgreSQL (pgvector, Neon, Supabase), SQLite, Prisma ORM, Docker, E2B Sandboxes, Vercel, GitHub Actions, Linux",
+  },
+  {
+    label: "Quality and Core",
+    items: "Playwright (E2E), Unit/Regression Testing, Security (SSRF, AES-256-GCM), System Design, DSA, OOP, Agile",
   },
 ];
 
