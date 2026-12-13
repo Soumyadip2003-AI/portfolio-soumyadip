@@ -312,7 +312,7 @@ export const metrics = [
 export const skillsHeading = { eyebrow: "Skills", headline: "The toolbox." };
 
 export const skills = [
-  { label: "Languages", items: "TypeScript, Python, JavaScript, SQL, Java" },
+  { label: "Languages", items: "TypeScript, Python, JavaScript, C++, SQL, Java" },
   { label: "Web and APIs", items: "Next.js, React, Node.js, tRPC, FastAPI, Flask, REST APIs, Inngest, Tailwind CSS, OAuth/Clerk" },
   {
     label: "AI and ML",
@@ -324,7 +324,7 @@ export const skills = [
   },
   {
     label: "Quality and Core",
-    items: "Playwright (E2E), Unit/Regression Testing, Security (SSRF, AES-256-GCM), System Design, DSA, OOP, Agile",
+    items: "Playwright (E2E), Unit/Regression Testing, Security (SSRF, AES-256-GCM), System Design, DSA, DBMS, OOP",
   },
 ];
 
