@@ -46,15 +46,6 @@ const TINTS: Record<Project["fallbackTint"], string> = {
   night: "night scale-125",
 };
 
-/* Plain-English image focus in content.ts, Tailwind class here. */
-const FOCUS: Record<Project["imageFocus"], string> = {
-  top: "object-top",
-  center: "object-center",
-  left: "object-left",
-  right: "object-right",
-  bottom: "object-bottom",
-};
-
 /* ------------------------------------------------------------------ */
 /* shared pieces                                                       */
 /* ------------------------------------------------------------------ */
@@ -418,21 +409,42 @@ function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
         </div>
 
         <div
-          className={`relative aspect-[6/5] overflow-hidden rounded-[20px] border border-line xl:aspect-auto xl:min-h-[300px] ${
+          className={`flex items-center justify-center rounded-[20px] border border-line bg-card p-4 sm:p-6 ${
             flip ? "xl:order-1" : ""
           }`}
         >
-          {p.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={p.image}
-              alt={`${p.name} interface preview`}
-              className={`absolute inset-0 h-full w-full object-cover ${FOCUS[p.imageFocus]}`}
-              loading="lazy"
-            />
-          ) : (
-            <div aria-hidden="true" className={`absolute inset-0 ${TINTS[p.fallbackTint]}`} />
-          )}
+          <a
+            href={p.demo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${p.name} live demo`}
+            className="group block w-full overflow-hidden rounded-xl border border-line bg-bg shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <div className="flex items-center gap-2 border-b border-line bg-card/80 px-3.5 py-2.5">
+              <span className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-ink/20" />
+                <span className="h-2 w-2 rounded-full bg-ink/20" />
+                <span className="h-2 w-2 rounded-full bg-ink/20" />
+              </span>
+              <span className="mx-auto truncate font-mono text-[11px] text-ink-faint">
+                {p.demo.replace(/^https?:\/\//, "")}
+              </span>
+              <span className="w-9" aria-hidden="true" />
+            </div>
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg">
+              {p.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={p.image}
+                  alt={`${p.name} interface preview`}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                  loading="lazy"
+                />
+              ) : (
+                <div aria-hidden="true" className={`absolute inset-0 ${TINTS[p.fallbackTint]}`} />
+              )}
+            </div>
+          </a>
         </div>
       </div>
     </Reveal>
