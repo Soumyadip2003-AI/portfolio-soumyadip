@@ -31,6 +31,7 @@ import {
   profile,
   projects,
   projectsHeading,
+  proofStrip,
   recruiter,
   skills,
   skillsHeading,
@@ -169,6 +170,33 @@ function RecruiterSwitch({ on, onChange, className = "", style, label = recruite
   );
 }
 
+function SoundButton({ on, onChange, className = "", style }: { on: boolean; onChange: (v: boolean) => void; className?: string; style?: CSSProperties }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label={on ? "Mute interface sounds" : "Enable interface sounds"}
+      title={on ? "Sound on" : "Sound off"}
+      data-sound-switch="true"
+      onClick={() => onChange(!on)}
+      style={style}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink-dim transition-colors hover:border-ink/40 hover:text-ink ${className}`}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        {on ? (
+          <>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </>
+        ) : (
+          <path d="M22 9l-6 6M16 9l6 6" />
+        )}
+      </svg>
+    </button>
+  );
+}
+
 function Nav({ recruiterOn, setRecruiter }: { recruiterOn: boolean; setRecruiter: (v: boolean) => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [soundOn, setSoundOn] = useSound();
@@ -242,7 +270,7 @@ function Nav({ recruiterOn, setRecruiter }: { recruiterOn: boolean; setRecruiter
             </nav>
           </details>
 
-          <RecruiterSwitch label="Sound" on={soundOn} onChange={setSoundOn} className="chaos-fall mr-3 hidden min-h-11 lg:inline-flex lg:max-[1439px]:mr-1" style={fallVars(16)} />
+          <SoundButton on={soundOn} onChange={setSoundOn} className="chaos-fall mr-2 hidden lg:inline-flex" style={fallVars(16)} />
           <RecruiterSwitch on={recruiterOn} onChange={setRecruiter} className="chaos-fall mr-3 hidden min-h-11 lg:inline-flex" style={fallVars(17)} />
 
           {/* 1024-1439px: no room beside both switches, and the nav's own Contact link
@@ -329,9 +357,40 @@ function Hero() {
           <a href={hero.secondaryButton.href} className={`${PILL_GHOST} chaos-fall`} style={fallVars(81)}>
             {hero.secondaryButton.label}
           </a>
+          {profile.resumeUrl ? (
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={`${PILL_GHOST} chaos-fall`}
+              style={fallVars(82)}
+            >
+              Resume
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          ) : null}
         </div>
         <BreakIt />
       </motion.div>
+    </section>
+  );
+}
+
+function ProofStrip() {
+  return (
+    <section aria-label="Highlights" className="border-y border-line/80 bg-card/30 px-5 py-6 md:px-10">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-6 md:grid-cols-4">
+        {proofStrip.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            className="group flex flex-col items-center text-center transition-opacity hover:opacity-100 md:items-start md:text-left"
+          >
+            <span className="font-display text-2xl leading-none text-ink md:text-3xl">{item.value}</span>
+            <span className="mt-1.5 text-xs text-ink-dim transition-colors group-hover:text-ink">{item.label}</span>
+          </a>
+        ))}
+      </div>
     </section>
   );
 }
@@ -351,6 +410,7 @@ function Manifesto() {
 }
 
 function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
+  const reduce = useReducedMotion();
   return (
     <Reveal>
       <div className="grid items-stretch gap-5 xl:grid-cols-2">
@@ -433,7 +493,29 @@ function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
               <span className="w-9" aria-hidden="true" />
             </div>
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg">
-              {p.image ? (
+              {p.demoMedia && !reduce ? (
+                p.demoMedia.kind === "video" ? (
+                  <video
+                    src={p.demoMedia.src}
+                    poster={p.image ?? undefined}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${p.name} interactive demo preview`}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.demoMedia.src}
+                    alt={`${p.name} interactive demo preview`}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
+                )
+              ) : p.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={p.image}
@@ -858,6 +940,7 @@ export default function Page() {
         ) : (
           <>
             <Hero />
+            <ProofStrip />
             <Manifesto />
             <Work />
             <OpenSource />

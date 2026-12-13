@@ -73,7 +73,6 @@ export const seo = {
    -------------------------------------------------------------------------- */
 
 export const nav = [
-  { label: "Home", href: "#top" },
   { label: "Projects", href: "#projects" },
   { label: "Open source", href: "#open-source" },
   { label: "Skills", href: "#skills" },
@@ -119,6 +118,13 @@ export const breakIt = {
 
 export const manifesto = ["So it keeps working", "when you look away."];
 
+export const proofStrip = [
+  { value: "<1%", label: "Agent failures on Nova", href: "#projects" },
+  { value: "503", label: "QA tests on RepoScribe", href: "#projects" },
+  { value: "97.4%", label: "Deepfake accuracy on Verus", href: "#projects" },
+  { value: "400k+ ★", label: "3 merged OSS bug-fix PRs", href: "#open-source" },
+];
+
 /* --------------------------------------------------------------------------
    6. PROJECTS
    Copy a whole { ... } block to add a card. Delete one to remove a card.
@@ -136,10 +142,13 @@ export type Project = {
   tag: string;
   period: string;
   body: string;
+  /** Extra architecture detail fed to the AI chatbot without crowding the card. */
+  details?: string;
   facets: string[];
   demo: string;
   repo: string;
   image: string | null;
+  demoMedia?: { kind: "video" | "gif"; src: string };
   imageFocus: "top" | "center" | "left" | "right" | "bottom";
   fallbackTint: "sky" | "aurora" | "night";
 };
@@ -155,12 +164,14 @@ export const projects: Project[] = [
     name: "RepoScribe",
     tag: "AI code review for GitHub projects",
     period: "Since Oct 2026",
-    body: "Paste any public GitHub repo on the home page and get a score, the top findings and one checked answer, with no account needed. 100% of file and line references are validated against the real repo before they become links, fixes open isolated ai-fix/* PRs with per-request single-repo tokens after running ESLint, TypeScript, Semgrep and Ruff in no-internet Vercel Sandboxes, and 343 unit + 160 cross-browser Playwright tests gate releases across 521 commits.",
+    body: "Paste any public GitHub repo to get a health score, security findings, and source-verified answers with no sign-up. Every cited file and line is checked against the real repo before display, and approved fixes open isolated ai-fix/* PRs.",
+    details: "Uses pgvector RAG with LangChain, OpenAI, and Gemini. Per-request, single-repo GitHub App tokens ensure zero direct pushes to existing branches; runs ESLint, TypeScript, Semgrep, and Ruff in no-internet Vercel Sandboxes. Gated by 343 unit tests, 160 cross-browser Playwright tests (Chromium and WebKit at 4 widths), and automated Postgres migration/backup/restore checks across 521 commits.",
     facets: ["100% checked refs", "343 unit + 160 E2E", "Zero direct pushes", "Next.js, tRPC, pgvector"],
     demo: "https://reposcribe.dev",
     /* Private repository: leave "" and the card shows no GitHub button. */
     repo: "",
     image: "/reposcribe.jpg",
+    demoMedia: { kind: "video", src: "/reposcribe-demo.webm" },
     imageFocus: "top",
     fallbackTint: "sky",
   },
@@ -168,11 +179,13 @@ export const projects: Project[] = [
     name: "Nova",
     tag: "AI-powered code generation platform",
     period: "Since Jan 2026",
-    body: "Describe an app in plain words and a 3-stage multi-agent pipeline (Architect, Backend, Frontend) across OpenAI, Claude and Gemini writes it in an E2B sandbox and runs a 4-stage self-check — type check, routes, API routes and active Playwright click-through QA — with up to 2 automatic repairs (auto-repairing a live hydration error in 71 s). Ships full-stack apps with SSRF-hardened remote MCP tools, 1-click Neon/Supabase databases, AES-256-GCM encrypted secrets and two-way GitHub/Vercel sync across 77 merged PRs, cutting failures from ~15% to under 1% at p95 latency under 180 ms.",
+    body: "Turn a plain-English prompt into a live full-stack Next.js app using a 3-stage multi-agent pipeline (OpenAI, Claude, Gemini) inside E2B sandboxes. Every build passes TypeScript, route, API, and active Playwright QA checks with up to 2 self-healing passes.",
+    details: "Auto-repaired a live hydration error in 71 s. Supports SSRF-hardened remote MCP servers and reusable skills, 1-click Neon Postgres / BYO Supabase provisioning, AES-256-GCM encrypted per-project secrets, and two-way GitHub/Vercel sync across 77 merged PRs, cutting code-generation failures from ~15% to under 1% at p95 latency under 180 ms.",
     facets: ["<1% failure rate", "p95 < 180 ms", "Multi-agent + MCP", "77 merged PRs"],
     demo: "https://nova-five-black.vercel.app",
     repo: "https://github.com/Soumyadip2003-AI/Nova",
     image: "/nova.jpg",
+    demoMedia: { kind: "gif", src: "/nova-demo.gif" },
     imageFocus: "left",
     fallbackTint: "sky",
   },
@@ -180,7 +193,8 @@ export const projects: Project[] = [
     name: "Verus",
     tag: "Calibrated deepfake detection system",
     period: "Sep 2026",
-    body: "Dual-detector deepfake screening for photos (calibrated CLIP ViT-B/16 + SigLIP 0.60/0.40 ensemble) and videos (GenD CLIP-L/14 + YuNet face detection across 8 sampled frames) with abstaining calibration thresholds (LIKELY REAL, LIKELY FAKE, INCONCLUSIVE). Validated on source-disjoint held-out splits at 97.2% conclusive accuracy on 500 HiDF videos and 97.4% accuracy / 0.9478 AUROC on 200 Reddit images (≤4.4% 95% missed-fake bound), serving the 1.22 GB video model and dual photo pipeline inside a 2 GB Vercel container (1.68 GB peak RSS) via FastAPI lazy swapping, SHA-256 checkpoint pinning and fail-closed threshold binding.",
+    body: "Dual-pipeline detector for AI photos (CLIP ViT-B/16 + SigLIP ensemble) and face-swap videos (GenD CLIP-L/14 + YuNet) with calibrated abstaining thresholds. Runs the 1.22 GB video model and dual photo stack inside a 2 GB Vercel container.",
+    details: "Validated on source-disjoint held-out splits at 97.2% conclusive accuracy on 500 HiDF videos and 97.4% / 0.9478 AUROC on 200 Reddit images (≤4.4% 95% missed-fake bound). Uses FastAPI lazy model swapping (1.68 GB peak CPU RSS), SHA-256 checkpoint pinning, fail-closed threshold binding (VERITY_PRODUCTION=1), immediate upload deletion, and 27 unit tests.",
     facets: ["97.4% photo / 97.2% video", "0.9478 image AUROC", "1.68 GB in 2 GB RAM", "PyTorch, FastAPI, SigLIP"],
     demo: "https://deepfake-flax.vercel.app",
     repo: "https://github.com/Soumyadip2003-AI/verus-deepfake-detector",
@@ -192,7 +206,8 @@ export const projects: Project[] = [
     name: "NeuroPredict",
     tag: "Calibrated clinical risk model, team of 5",
     period: "2023 to 2025",
-    body: "A React 19 and Flask stroke risk screener over a sigmoid-calibrated logistic regression trained on 5,110 records. The model it replaced scored 95% majority-class accuracy while catching 0% of strokes. Balanced class weights and an out-of-fold Youden's J threshold (0.0402) took it to 0.84 ± 0.02 held-out ROC-AUC across 20 splits and 84% stroke recall, with 21 shared training/serving features gated by ≥20% clinical-lift checks and 4 frontend/a11y test suites across 158 commits.",
+    body: "React 19 and Flask stroke risk screener that replaced a silent 0% recall model (hidden by 95% majority-class accuracy) on 5,110 records. Reached 0.84 ± 0.02 held-out ROC-AUC across 20 splits and 84% stroke recall.",
+    details: "Sigmoid-calibrated logistic regression with balanced class weights and an out-of-fold Youden's J threshold (0.0402). Shares a 21-feature preprocessing pipeline across Flask and React 19, gated by ≥20% clinical-lift sanity assertions and 4 frontend/a11y test suites across 158 commits.",
     facets: ["84% stroke recall", "0.84 ± 0.02 ROC-AUC", "21 shared features", "158 commits"],
     demo: "https://final-2026-vert.vercel.app",
     repo: "https://github.com/Soumyadip2003-AI/stroke-prediction-system-ai-ml",
@@ -653,7 +668,7 @@ export function factSources(): FactSource[] {
     ...projects.map((p) => ({
       label: `Projects: ${p.name}`,
       href: "#projects",
-      text: `${p.tag}, ${p.period}. ${p.body} Highlights: ${p.facets.join(", ")}. Live demo: ${p.demo}. Source: ${p.repo || "private repository"}.`,
+      text: `${p.tag}, ${p.period}. ${p.body}${p.details ? ` ${p.details}` : ""} Highlights: ${p.facets.join(", ")}. Live demo: ${p.demo}. Source: ${p.repo || "private repository"}.`,
     })),
     ...repos.map((repo) => ({
       label: `Open source: ${repo}`,
