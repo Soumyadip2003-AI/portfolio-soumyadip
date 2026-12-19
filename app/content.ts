@@ -164,9 +164,9 @@ export const projects: Project[] = [
     name: "RepoScribe",
     tag: "AI code review for GitHub projects",
     period: "Since Oct 2026",
-    body: "Paste any public GitHub repo to get a health score, security findings, and source-verified answers with no sign-up. Every cited file and line is checked against the real repo before display, and approved fixes open isolated ai-fix/* PRs.",
-    details: "Uses pgvector RAG with LangChain, OpenAI, and Gemini. Per-request, single-repo GitHub App tokens ensure zero direct pushes to existing branches; runs ESLint, TypeScript, Semgrep, and Ruff in no-internet Vercel Sandboxes. Gated by 343 unit tests, 160 cross-browser Playwright tests (Chromium and WebKit at 4 widths), and automated Postgres migration/backup/restore checks across 521 commits.",
-    facets: ["100% checked refs", "343 unit + 160 E2E", "Zero direct pushes", "Next.js, tRPC, pgvector"],
+    body: "Paste any public GitHub repo to get a health score, security findings, and source-verified answers with no sign-up. Powered by a compiled Rust/WASM analysis core and pgvector RAG; approved fixes open isolated ai-fix/* PRs.",
+    details: "Compiles scoring, static scanning, linear-time secret masking, citation verification, and anchored patch application in Rust/WASM alongside pgvector RAG (LangChain, OpenAI, Gemini). Per-request, single-repo GitHub App tokens ensure zero direct pushes to existing branches; runs ESLint, TypeScript, Semgrep, and Ruff in no-internet Vercel Sandboxes. Gated by 15 Rust/clippy tests, 348 unit tests, 160 cross-browser Playwright tests (Chromium and WebKit at 4 widths), and automated Postgres migration/backup/restore checks across 525+ commits.",
+    facets: ["Rust/WASM core", "100% checked refs", "348 unit + 160 E2E", "Next.js, tRPC, pgvector"],
     demo: "https://reposcribe.dev",
     /* Private repository: leave "" and the card shows no GitHub button. */
     repo: "",
@@ -179,9 +179,9 @@ export const projects: Project[] = [
     name: "Nova",
     tag: "AI-powered code generation platform",
     period: "Since Jan 2026",
-    body: "Turn a plain-English prompt into a live full-stack Next.js app using a 3-stage multi-agent pipeline (OpenAI, Claude, Gemini) inside E2B sandboxes. Every build passes TypeScript, route, API, and active Playwright QA checks with up to 2 self-healing passes.",
-    details: "Auto-repaired a live hydration error in 71 s. Supports SSRF-hardened remote MCP servers and reusable skills, 1-click Neon Postgres / BYO Supabase provisioning, AES-256-GCM encrypted per-project secrets, and two-way GitHub/Vercel sync across 77 merged PRs, cutting code-generation failures from ~15% to under 1% at p95 latency under 180 ms.",
-    facets: ["<1% failure rate", "p95 < 180 ms", "Multi-agent + MCP", "77 merged PRs"],
+    body: "Turn a plain-English prompt into a live full-stack Next.js app using a 3-stage multi-agent pipeline (OpenAI, Claude, Gemini) inside E2B sandboxes. Backed by a compiled Rust/WASM security & diff core and active Playwright self-healing QA.",
+    details: "Auto-repaired a live hydration error in 71 s. Compiles 21 Rust/WASM backend functions (SSRF IP/URL validation, secret redaction, LCS line diff, HTML/file sanitization) alongside SSRF-hardened remote MCP servers and reusable skills, 1-click Neon Postgres / BYO Supabase provisioning, AES-256-GCM encrypted per-project secrets, and two-way GitHub/Vercel sync across 82 merged PRs, cutting code-generation failures from ~15% to under 1% at p95 latency under 180 ms.",
+    facets: ["<1% failure rate", "Rust/WASM core", "Multi-agent + MCP", "82 merged PRs"],
     demo: "https://nova-five-black.vercel.app",
     repo: "https://github.com/Soumyadip2003-AI/Nova",
     image: "/nova.jpg",
@@ -312,8 +312,8 @@ export const metrics = [
 export const skillsHeading = { eyebrow: "Skills", headline: "The toolbox." };
 
 export const skills = [
-  { label: "Languages", items: "TypeScript, Python, JavaScript, C++, SQL, Java" },
-  { label: "Web and APIs", items: "Next.js, React, Node.js, tRPC, FastAPI, Flask, REST APIs, Inngest, Tailwind CSS, OAuth/Clerk" },
+  { label: "Languages", items: "TypeScript, Python, Rust, JavaScript, C++, SQL, Java" },
+  { label: "Web and APIs", items: "Next.js, React, Node.js, tRPC, WebAssembly, FastAPI, Flask, REST APIs, Inngest, Tailwind CSS" },
   {
     label: "AI and ML",
     items: "Multi-Agent Systems, MCP, RAG, LLMs (OpenAI, Claude, Gemini), PyTorch, CLIP/SigLIP, scikit-learn",
@@ -382,7 +382,7 @@ export const certifications = [
 
 /* Told to the chatbot only. Not shown on the page. */
 export const achievements = [
-  "Built and shipped two live AI developer platforms (Nova, RepoScribe), cutting Nova's build failure rate from ~15% to under 1% at p95 latency under 180 ms across 77 merged PRs.",
+  "Built and shipped two live AI developer platforms (Nova, RepoScribe) with compiled Rust/WASM core engines, cutting Nova's build failure rate from ~15% to under 1% at p95 latency under 180 ms across 82 merged PRs.",
   "Merged 3 bug-fix pull requests with regression tests into open-source developer tools totaling 400k+ GitHub stars.",
   "Achieved 97.2% conclusive accuracy on 500 held-out HiDF deepfake videos and 97.4% / 0.9478 AUROC on 200 images while serving the full CLIP+SigLIP and 1.22 GB GenD pipelines inside a 2 GB Vercel container.",
   "Maintained a 9.02 out of 10 CGPA in his BCA while shipping full-stack and AI/ML projects, and earned 3 AI/ML certifications from Google and Oracle.",
@@ -463,7 +463,7 @@ export const personal = {
 
 /* Told to the chatbot only. Your professional summary. */
 export const summary =
-  "Software engineer experienced across the full SDLC: designing component architectures, building full-stack TypeScript/Python web systems, multi-agent AI workflows, MCP/RAG pipelines and sandboxed code execution in Agile/Scrum teams. He integrates services via REST/tRPC APIs and raises quality through automated Playwright QA, code reviews and security hardening (SSRF, AES-256-GCM).";
+  "Software engineer experienced across the full SDLC: designing component architectures, building full-stack TypeScript/Python/Rust web systems, compiled WebAssembly cores, multi-agent AI workflows, MCP/RAG pipelines and sandboxed code execution in Agile/Scrum teams. He integrates services via REST/tRPC APIs and raises quality through automated Playwright QA, code reviews and security hardening (SSRF, AES-256-GCM).";
 
 /* --------------------------------------------------------------------------
    10. THE CLOSING CONTACT SECTION
@@ -526,7 +526,7 @@ export const recruiter = {
   eyebrow: "The 30-second version",
   headline: "Software engineer, full-stack and AI.",
   line: "Kolkata, India. MCA at IEM, 2026 to 2028. Open to SDE roles and internships now.",
-  stack: "TypeScript, Python, Next.js, tRPC, PostgreSQL, LLM agents, Docker",
+  stack: "TypeScript, Python, Rust (WASM), Next.js, tRPC, PostgreSQL, LLM agents, Docker",
   numbers: [
     { value: "100%", label: "File references in RepoScribe answers checked against the real repo" },
     { value: "<1%", label: "Agent failure rate on Nova, down from about 15%" },
@@ -542,35 +542,35 @@ export const recruiter = {
     {
       name: "RepoScribe",
       label: "Best project",
-      pitch: "An AI code reviewer for GitHub repos, live at reposcribe.dev. Paste any public repo and get a score, the top findings and 100% source-checked answers, with no account needed.",
+      pitch: "An AI code reviewer for GitHub repos, live at reposcribe.dev. Paste any public repo and get a Rust/WASM-powered score, top findings and 100% source-checked answers, with no account needed.",
       stats: [
         { value: "160", label: "browser tests across Chromium & WebKit" },
-        { value: "343", label: "unit tests before every release" },
-        { value: "521", label: "commits behind automated QA & DB checks" },
+        { value: "348", label: "unit tests + 15 Rust/clippy checks per release" },
+        { value: "525+", label: "commits behind automated QA & DB checks" },
       ],
       points: [
-        "100% of file and line references are validated against the real repo before display; failed refs are struck out.",
+        "Compiles scoring, static scanning, linear-time secret masking, citation verification and anchored patch application in Rust/WASM; 100% of file/line refs are validated before display.",
         "Opens isolated ai-fix/* pull requests through a least-privilege GitHub App (per-request, single-repo tokens) after running ESLint, TypeScript, Semgrep and Ruff in no-internet Vercel Sandboxes.",
       ],
-      stack: "Next.js 15, TypeScript, tRPC, PostgreSQL (pgvector, Neon), LangChain, GitHub App, Vercel Sandbox",
+      stack: "Next.js 15, TypeScript, Rust (WASM), tRPC, PostgreSQL (pgvector, Neon), LangChain, GitHub App, Vercel Sandbox",
       demo: "https://reposcribe.dev",
       cta: "Try it, no sign-up",
     },
     {
       name: "Nova",
       label: "AI code generation platform, since Jan 2026",
-      pitch: "A 3-stage multi-agent coding platform (Architect, Backend, Frontend) across OpenAI, Claude and Gemini that builds, verifies with Playwright and repairs full-stack apps before you see them.",
+      pitch: "A 3-stage multi-agent coding platform (Architect, Backend, Frontend) across OpenAI, Claude and Gemini with a compiled Rust/WASM core that builds, verifies with Playwright and repairs full-stack apps.",
       stats: [
         { value: "<1%", label: "code-generation failure rate (down from ~15%)" },
         { value: "<180ms", label: "p95 latency across core flows" },
-        { value: "77", label: "merged PRs shipped to production" },
+        { value: "82", label: "merged PRs shipped to production" },
       ],
       points: [
         "Every build passes a 4-stage self-check (type check, routes, APIs, active Playwright click-through QA) with up to 2 self-healing passes (71 s live hydration auto-repair).",
-        "Supports SSRF-hardened remote MCP tools & skills, 1-click Neon/Supabase databases, AES-256-GCM encrypted secrets and two-way GitHub/Vercel sync.",
+        "Runs 21 Rust/WASM core functions (SSRF IP/URL validation, secret redaction, LCS diff, HTML/file sanitization) alongside remote MCP tools, Neon/Supabase DBs, AES-256-GCM secrets and GitHub/Vercel sync.",
         "Runs on Inngest multi-step async workflows inside E2B sandboxes, type-safe end to end with tRPC v11.",
       ],
-      stack: "Next.js, TypeScript, tRPC, PostgreSQL (Neon), Inngest, E2B, MCP, Playwright",
+      stack: "Next.js, TypeScript, Rust (WASM), tRPC, PostgreSQL (Neon), Inngest, E2B, MCP, Playwright",
       demo: "https://nova-five-black.vercel.app",
       cta: "Live demo",
     },
